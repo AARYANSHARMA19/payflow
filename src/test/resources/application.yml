@@ -1,0 +1,25 @@
+# Test configuration: in-memory H2, fast JWT, predictable fraud thresholds.
+spring:
+  datasource:
+    url: jdbc:h2:mem:payflow-test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  jwt:
+    secret: test-secret-key-for-payflow-unit-tests-0123456789-abcdefghij
+    expiration-minutes: 60
+  fraud:
+    amount-threshold: 5000.00
+    velocity-window-minutes: 5
+    velocity-threshold: 5
+    blocked-countries: ["XX", "ZZ"]
+    review-score: 50
+    decline-score: 80
+  ratelimit:
+    requests-per-minute: 60

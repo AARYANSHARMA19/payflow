@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: payflow
+  # Default profile runs against an in-memory H2 database so the app starts
+  # with zero external dependencies. Use the "prod" profile for PostgreSQL.
+  datasource:
+    url: jdbc:h2:mem:payflow;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # Override in production via the APP_JWT_SECRET environment variable.
+    secret: ${APP_JWT_SECRET:change-me-in-production-this-is-a-demo-secret-key-0123456789}
+    expiration-minutes: 60
+  fraud:
+    amount-threshold: 5000.00      # transactions above this add risk
+    velocity-window-minutes: 5     # window for counting recent transactions
+    velocity-threshold: 5          # this many in the window adds risk
+    blocked-countries: ["XX", "ZZ"]
+    review-score: 50               # >= review-score -> REVIEW
+    decline-score: 80              # >= decline-score -> DECLINE
+  ratelimit:
+    requests-per-minute: 60
+
+logging:
+  level:
+    com.aaryansharma.payflow: INFO
